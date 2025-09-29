@@ -1,0 +1,27 @@
+
+-- Create DB and tables
+CREATE DATABASE IF NOT EXISTS mattress_db;
+USE mattress_db;
+
+-- Users table
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50) UNIQUE NOT NULL,
+  password VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Stock table
+CREATE TABLE IF NOT EXISTS stock (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  mattress_id INT NOT NULL,
+  dimension VARCHAR(20) NOT NULL,
+  brand VARCHAR(50) NOT NULL,
+  quality VARCHAR(20) NOT NULL,
+  quantity INT NOT NULL,
+  unit_price DECIMAL(10,2) NOT NULL,
+  action_type VARCHAR(10) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
